@@ -16,6 +16,7 @@ platforms:
 modules:
   - from-file: base/common.yml
   - from-file: base/silverblue.yml
+  - from-file: base/nvidia.yml
   - type: os-release
     properties:
       PRETTY_NAME: BlueBuild OS - Silverblue (FROM Fedora Silverblue)
