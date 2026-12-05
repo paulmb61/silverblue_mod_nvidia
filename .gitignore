@@ -1,5 +1,6 @@
 cosign.key
 cosign.private
+MOK.priv
 /Containerfile
 *.iso
 *.iso-CHECKSUM
