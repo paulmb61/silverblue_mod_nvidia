@@ -22,11 +22,8 @@ chmod 1777 /var/tmp
 ##################################
 # Repository setup
 ##################################
-if [[ "$IMAGE_NAME" == *open* ]]; then
-    nvidia_repo='fedora-nvidia'
-else
-    nvidia_repo='fedora-nvidia-580'
-fi
+nvidia_repo='fedora-nvidia'
+
 
 KERNEL_VERSION="$(rpm -q "kernel" --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
 RELEASE="$(rpm -E '%fedora.%_arch')"
