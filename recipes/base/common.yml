@@ -177,3 +177,5 @@ modules:
       - chmod +x ${CSFG}
       # Cleanup Negativo repo 
       - rm -f /etc/yum.repos.d/fedora-negativo17.repo
+    scripts:
+      - install-appimage-thumbnailer.sh
