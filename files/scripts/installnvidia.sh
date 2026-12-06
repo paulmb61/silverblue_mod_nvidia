@@ -38,9 +38,11 @@ KARCH="$(rpm -q 'kernel' --queryformat '%{ARCH}')"
 
 if ! dnf install -y --setopt=install_weak_deps=False "kernel-devel-matched-${KVER}"; then
     echo "kernel-devel-matched-${KVER} non trovato nei repo standard, scarico da Koji..."
+    KOJI_HOST="kojipkgs.fedoraproject.org"
+    KOJI_DIR="packages/kernel/${KVER}/${KREL}/${KARCH}"
     dnf install -y --setopt=install_weak_deps=False \
-        "https://fedoraproject.org{KVER}/${KREL}/${KARCH}/kernel-devel-${KVER}-${KREL}.${KARCH}.rpm" \
-        "https://fedoraproject.org{KVER}/${KREL}/${KARCH}/kernel-devel-matched-${KVER}-${KREL}.${KARCH}.rpm"
+        "https://${KOJI_HOST}/${KOJI_DIR}/kernel-devel-${KVER}-${KREL}.${KARCH}.rpm" \
+        "https://${KOJI_HOST}/${KOJI_DIR}/kernel-devel-matched-${KVER}-${KREL}.${KARCH}.rpm"
 fi
 
 dnf install -y --setopt=install_weak_deps=False akmods gcc-c++
