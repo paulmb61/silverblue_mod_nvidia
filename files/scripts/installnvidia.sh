@@ -24,7 +24,6 @@ chmod 1777 /var/tmp
 ##################################
 nvidia_repo='fedora-nvidia'
 
-
 KERNEL_VERSION="$(rpm -q "kernel" --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
 RELEASE="$(rpm -E '%fedora.%_arch')"
 
@@ -33,7 +32,16 @@ curl -fLsS --retry 5 -o "/etc/yum.repos.d/${nvidia_repo}.repo" "https://negativo
 #################################
 # Kernel module
 #################################
-dnf install -y --setopt=install_weak_deps=False "kernel-devel-matched-$(rpm -q 'kernel' --queryformat '%{VERSION}')"
+KVER="$(rpm -q 'kernel' --queryformat '%{VERSION}')"
+KREL="$(rpm -q 'kernel' --queryformat '%{RELEASE}')"
+KARCH="$(rpm -q 'kernel' --queryformat '%{ARCH}')"
+
+if ! dnf install -y --setopt=install_weak_deps=False "kernel-devel-matched-${KVER}"; then
+    echo "kernel-devel-matched-${KVER} non trovato nei repo standard, scarico da Koji..."
+    dnf install -y --setopt=install_weak_deps=False \
+        "https://fedoraproject.org{KVER}/${KREL}/${KARCH}/kernel-devel-${KVER}-${KREL}.${KARCH}.rpm" \
+        "https://fedoraproject.org{KVER}/${KREL}/${KARCH}/kernel-devel-matched-${KVER}-${KREL}.${KARCH}.rpm"
+fi
 
 dnf install -y --setopt=install_weak_deps=False akmods gcc-c++
 
